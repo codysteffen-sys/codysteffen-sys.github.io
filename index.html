@@ -227,8 +227,36 @@
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
     }
 
-    .card-wide {
-      grid-column: 1 / -1;
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--tag-bg);
+      margin-bottom: 16px;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .card-thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: linear-gradient(135deg, #eff6ff 0%, #f1f5f9 100%);
     }
 
     .card-category {
@@ -276,6 +304,11 @@
       border-top: 1px solid var(--border);
       font-size: 0.9rem;
       font-weight: 600;
+    }
+
+    .status-note {
+      color: var(--muted);
+      font-weight: 500;
     }
 
     /* Capabilities */
@@ -471,7 +504,7 @@
       <div class="cta-row">
         <a href="#projects" class="btn btn-primary">Explore Projects</a>
         <a href="https://github.com/codysteffen-sys" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Profile</a>
-        <!-- Update href below with your exact LinkedIn profile URL -->
+        <!-- Replace YOUR-EXACT-HANDLE below (keep https:// at the start) -->
         <a href="https://www.linkedin.com/in/cody-steffen" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
       </div>
 
@@ -507,6 +540,9 @@
         <!-- Project 1: Operations Priority -->
         <article class="card">
           <div>
+            <div class="card-thumb">
+              <img src="images/sop-playbook.png" alt="Preview of Operations Onboarding and SOP Playbook documentation" />
+            </div>
             <div class="card-category">Operations &amp; Documentation</div>
             <h3>Operations Onboarding &amp; SOP Playbook</h3>
             <p>
@@ -526,6 +562,9 @@
         <!-- Project 2: Inventory Automation -->
         <article class="card">
           <div>
+            <div class="card-thumb">
+              <img src="images/inventory-tracker.png" alt="Preview of Smart Inventory and Procurement Tracker in Google Sheets" />
+            </div>
             <div class="card-category">Inventory &amp; Spreadsheet Automation</div>
             <h3>Smart Inventory &amp; Procurement Tracker</h3>
             <p>
@@ -546,6 +585,9 @@
         <!-- Project 3: Tri-State Hiring Lab -->
         <article class="card">
           <div>
+            <div class="card-thumb">
+              <img src="images/hiring-lab.png" alt="Preview of Tri-State Skills-First Hiring Lab interactive web app" />
+            </div>
             <div class="card-category">Data Research &amp; Interactive Web</div>
             <h3>Tri-State Skills-First Hiring Lab</h3>
             <p>
@@ -566,6 +608,9 @@
         <!-- Project 4: NJDOT Crash Benchmark -->
         <article class="card">
           <div>
+            <div class="card-thumb">
+              <img src="images/auto-risk.png" alt="Preview of NW NJ Auto Risk Benchmark slide deck and analysis" />
+            </div>
             <div class="card-category">SQL &amp; Regional Risk Analysis</div>
             <h3>NW NJ Auto Risk Benchmark</h3>
             <p>
@@ -582,7 +627,7 @@
           </div>
         </article>
 
-<!-- Project 5: NJ Devils Analytics Explorer -->
+        <!-- Project 5: NJ Devils Analytics Explorer -->
         <article class="card">
           <div>
             <div class="card-thumb">
@@ -627,7 +672,7 @@
             <span class="status-note">Interactive Flourish story currently in development</span>
           </div>
         </article>
-        
+
       </div>
     </section>
 
@@ -749,7 +794,7 @@
           </p>
         </div>
         <div class="contact-actions">
-          <!-- Update href below with your exact LinkedIn profile URL -->
+          <!-- Replace YOUR-EXACT-HANDLE below (keep https:// at the start) -->
           <a href="https://www.linkedin.com/in/cody-steffen" target="_blank" rel="noopener noreferrer" class="btn btn-light">Connect on LinkedIn</a>
           <a href="https://github.com/codysteffen-sys" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">View All Repos</a>
         </div>
