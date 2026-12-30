@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cody Steffen | Business Operations &amp; Data Analysis Portfolio</title>
+  <meta name="description" content="Portfolio of Cody Steffen: Business Operations Support, SOP Documentation, Inventory Tracking, and Data Analysis in the NJ/NY/PA Tri-State area." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-dark: #1e40af;
+      --accent-soft: #eff6ff;
+      --tag-bg: #f1f5f9;
+      --max-w: 1020px;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+    }
+
+    .location-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      max-width: 780px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #94a3b8;
+      text-decoration: none;
+    }
+
+    .highlights-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .highlight-item {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .highlight-item strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Project Cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-wide {
+      grid-column: 1 / -1;
+    }
+
+    .card-category {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Capabilities */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .skill-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .skill-box ul {
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .skill-box li {
+      padding: 4px 0;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .skill-box li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    /* Background & Credentials */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .panel h3 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .entry {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .entry:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .entry-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .entry p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Contact Callout */
+    .contact-box {
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-box h2 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .contact-box p {
+      color: #cbd5e1;
+      max-width: 560px;
+      font-size: 0.96rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .btn-light:hover {
+      background: #e2e8f0;
+      text-decoration: none;
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #475569;
+    }
+
+    .btn-outline-light:hover {
+      border-color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .projects-grid,
+      .skills-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .hero {
+        padding: 48px 0 40px;
+      }
+
+      .contact-box {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand">Cody Steffen</a>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <span class="location-pill">Montague, NJ &middot; Sussex, Pike &amp; Orange County Area</span>
+      <h1>Business Operations Support, Process Documentation &amp; Data Analysis</h1>
+      <p>
+        Business Administration graduate (I/O Psychology) and Google Data Analytics certificate holder focused on turning everyday workflows, inventory tracking, and raw datasets into clear, reliable systems for growing teams.
+      </p>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+        <a href="https://github.com/codysteffen-sys" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Profile</a>
+        <!-- Update href below with your exact LinkedIn profile URL -->
+        <a href="www.linkedin.com/in/cody-steffen" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+      </div>
+
+      <div class="highlights-strip">
+        <div class="highlight-item">
+          <strong>B.S. Business Administration</strong>
+          I/O Psychology Concentration, SNHU (3.76 GPA)
+        </div>
+        <div class="highlight-item">
+          <strong>Google Data Analytics</strong>
+          SQL, BigQuery, Sheets &amp; Reporting (Dec 2026)
+        </div>
+        <div class="highlight-item">
+          <strong>Operations &amp; SOPs</strong>
+          Onboarding playbooks &amp; workflow documentation
+        </div>
+        <div class="highlight-item">
+          <strong>Small-Business Support</strong>
+          Admin, filing, outreach &amp; office systems
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <h2>Selected Projects</h2>
+        <p>Practical tools, standard operating procedures, and regional research built for real business workflows.</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project 1: Operations Priority -->
+        <article class="card">
+          <div>
+            <div class="card-category">Operations &amp; Documentation</div>
+            <h3>Operations Onboarding &amp; SOP Playbook</h3>
+            <p>
+              Built a structured documentation kit featuring a step-by-step Standard Operating Procedure (OPS-SOP-001), an Exception &amp; Escalation Matrix, and a 30-Day Onboarding Checklist. Designed to standardize daily admin handoffs and shorten new-hire ramp-up time.
+            </p>
+            <div class="tags">
+              <span class="tag">SOP Documentation</span>
+              <span class="tag">Escalation Matrix</span>
+              <span class="tag">Onboarding</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/codysteffen-sys/ops-onboarding-sop-playbook" target="_blank" rel="noopener noreferrer">View Repository &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 2: Inventory Automation -->
+        <article class="card">
+          <div>
+            <div class="card-category">Inventory &amp; Spreadsheet Automation</div>
+            <h3>Smart Inventory &amp; Procurement Tracker</h3>
+            <p>
+              Engineered a four-tab Google Sheets system pairing a Vendor Directory with an XLOOKUP-driven Inventory Master, automated Reorder Point logic, five-tier status alerts, and a FILTER-based reorder queue. Includes a built-in "How to Use" SOP tab to reduce stockouts and excess inventory.
+            </p>
+            <div class="tags">
+              <span class="tag">Google Sheets</span>
+              <span class="tag">XLOOKUP &amp; FILTER</span>
+              <span class="tag">Procurement</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <!-- Update href below with your direct Inventory Tracker GitHub repository URL -->
+            <a href="https://github.com/codysteffen-sys/facility-inventory-tracker.git" target="_blank" rel="noopener noreferrer">View Project on GitHub &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 3: Tri-State Hiring Lab -->
+        <article class="card">
+          <div>
+            <div class="card-category">Data Research &amp; Interactive Web</div>
+            <h3>Tri-State Skills-First Hiring Lab</h3>
+            <p>
+              Published an interactive web explorer analyzing regional workforce trends, local hiring gaps, and skills-first job pathways across the NJ/NY/PA Tri-State area. Translates labor market research into an accessible reference for job seekers and local employers.
+            </p>
+            <div class="tags">
+              <span class="tag">Labor Market Research</span>
+              <span class="tag">GitHub Pages</span>
+              <span class="tag">Interactive Tool</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://codysteffen-sys.github.io/tri-state-hiring-lab/" target="_blank" rel="noopener noreferrer">Open Live App &rarr;</a>
+            <a href="https://github.com/codysteffen-sys/tri-state-hiring-lab" target="_blank" rel="noopener noreferrer">Source Files</a>
+          </div>
+        </article>
+
+        <!-- Project 4: NJDOT Crash Benchmark -->
+        <article class="card">
+          <div>
+            <div class="card-category">SQL &amp; Regional Risk Analysis</div>
+            <h3>NW NJ Auto Risk Benchmark</h3>
+            <p>
+              Queried and cleaned NJDOT Crash Data Portal records across Sussex and Warren Counties to benchmark regional roadway risk factors. Delivered the complete SQL workflow, cleaned spreadsheet summary, and an executive slide deck for non-technical readers.
+            </p>
+            <div class="tags">
+              <span class="tag">BigQuery SQL</span>
+              <span class="tag">Google Sheets</span>
+              <span class="tag">Google Slides</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/codysteffen-sys/nw-nj-auto-risk-benchmark" target="_blank" rel="noopener noreferrer">View Case Study &rarr;</a>
+          </div>
+        </article>
+
+        
+      </div>
+    </section>
+
+    <!-- Core Skills -->
+    <section id="skills">
+      <div class="section-header">
+        <h2>Core Capabilities</h2>
+        <p>Focused on operational reliability, clear documentation, and practical data tools.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Operations &amp; Process</h3>
+          <ul>
+            <li>Standard Operating Procedures (SOPs)</li>
+            <li>Onboarding &amp; Training Checklists</li>
+            <li>Inventory &amp; Vendor Tracking</li>
+            <li>Exception &amp; Escalation Workflows</li>
+            <li>Digital &amp; Physical Filing Systems</li>
+          </ul>
+        </div>
+
+        <div class="skill-box">
+          <h3>Data &amp; Reporting</h3>
+          <ul>
+            <li>Google Sheets (XLOOKUP, FILTER, Pivots)</li>
+            <li>SQL &amp; Google BigQuery</li>
+            <li>Data Cleaning &amp; Dataset Auditing</li>
+            <li>Flourish Visual Storytelling</li>
+            <li>Executive Deck Summaries</li>
+          </ul>
+        </div>
+
+        <div class="skill-box">
+          <h3>Small-Office Systems</h3>
+          <ul>
+            <li>QuickBooks Data Entry</li>
+            <li>Direct-Mail &amp; Client Outreach</li>
+            <li>Canva Web &amp; Print Updates</li>
+            <li>Custom-Domain Email (Proton Mail)</li>
+            <li>Small-Office Network &amp; Camera Setup</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Background & Credentials -->
+    <section id="background">
+      <div class="section-header">
+        <h2>Background &amp; Credentials</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>Experience Highlights</h3>
+
+          <div class="entry">
+            <div class="entry-title">Freelance Operations Consultant</div>
+            <div class="entry-meta">Budgeteer, LLC &middot; Jan 2025 &ndash; Present</div>
+            <p>
+              Support a solo bookkeeping and tax practice with client communications, office filing, a 150+ piece direct-mail postcard campaign, Canva website updates, custom-domain email setup, and small-office networking.
+            </p>
+          </div>
+
+          <div class="entry">
+            <div class="entry-title">Building Service Worker</div>
+            <div class="entry-meta">SUNY Orange &middot; Jun 2019 &ndash; Aug 2020</div>
+            <p>
+              Handled full-time facility upkeep, seasonal operations, and logistical setups for public campus events on tight turnaround schedules.
+            </p>
+          </div>
+
+          <div class="entry">
+            <div class="entry-title">Office Assistant</div>
+            <div class="entry-meta">Budgeteer, LLC &middot; 2012 &ndash; 2018</div>
+            <p>
+              Managed supply inventory, office equipment, physical and digital records, daily workflow procedures, and QuickBooks data entry.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Education &amp; Certificates</h3>
+
+          <div class="entry">
+            <div class="entry-title">B.S. in Business Administration</div>
+            <div class="entry-meta">Southern New Hampshire University &middot; Jan 2025</div>
+            <p>Concentration in Industrial/Organizational Psychology &middot; 3.76 GPA</p>
+          </div>
+
+          <div class="entry">
+            <div class="entry-title">A.S. in Business Administration</div>
+            <div class="entry-meta">Southern New Hampshire University &middot; Apr 2023</div>
+            <p>3.89 GPA</p>
+          </div>
+
+          <div class="entry">
+            <div class="entry-title">Google Data Analytics Professional Certificate</div>
+            <div class="entry-meta">Coursera &middot; Dec 2026</div>
+            <p>Hands-on training in SQL, BigQuery, Google Sheets, R, and Tableau.</p>
+          </div>
+
+          <div class="entry">
+            <div class="entry-title">Intuit Academy Bookkeeping Certificate</div>
+            <div class="entry-meta">Intuit &middot; Sep 2025</div>
+            <p>Foundational accounting workflows and small-business record keeping.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <h2>Open to Operations &amp; Support Roles</h2>
+          <p>
+            Looking for entry-level Business Operations Support, Operations Coordination, Administrative Coordination, or Data Research opportunities within commuting distance of Montague, NJ (Sussex, Pike, and Orange Counties) or hybrid/remote.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <!-- Update href below with your exact LinkedIn profile URL -->
+          <a href="codysteffen-sys.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-light">Connect on LinkedIn</a>
+          <a href="https://github.com/codysteffen-sys" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">View All Repos</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Cody Steffen &middot; Montague, NJ
+    </div>
+  </footer>
+
+</body>
+</html>
